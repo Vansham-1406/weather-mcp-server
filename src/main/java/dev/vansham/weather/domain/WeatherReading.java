@@ -20,7 +20,8 @@ public class WeatherReading {
     private List<ForecastDay> forecast = new ArrayList<>();
     @Embeddable
     public static class ForecastDay {
-        private String day; private double highC; private double lowC;
+        @Column(name = "forecast_day") private String day; // 'day' is reserved in H2
+        private double highC; private double lowC;
         @Enumerated(EnumType.STRING) private Weather.Condition condition;
         protected ForecastDay() {}
         public ForecastDay(String day, double highC, double lowC, Weather.Condition condition) {
